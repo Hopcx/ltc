@@ -1,0 +1,25 @@
+Nhap ten tep: 
+Diem 1: (-6, 1)
+Diem 2: (-7, 6)
+Diem 3: (-8, 3)
+Diem 4: (-1, 1)
+Diem 5: (3, 7)
+Diem 6: (-5.5, 0.5)
+Diem 7: (-0.5, 5.5)
+Diem 8: (0, 0)
+Diem 9: (2, 0)
+Diem 10: (1, 1.73205)
+Diem 11: (-4, -3)
+Diem 12: (-1, -3)
+Diem 13: (-2.5, -0.401924)
+Nhap ban kinh R: Cac doan thang ngoai duong tron tam O, ban kinh 5 va thuoc goc phan tu II:
+  doan: diem 1 (-6, 1) - diem 2 (-7, 6)
+  doan: diem 1 (-6, 1) - diem 3 (-8, 3)
+  doan: diem 1 (-6, 1) - diem 6 (-5.5, 0.5)
+  doan: diem 2 (-7, 6) - diem 3 (-8, 3)
+  doan: diem 2 (-7, 6) - diem 6 (-5.5, 0.5)
+  doan: diem 2 (-7, 6) - diem 7 (-0.5, 5.5)
+  doan: diem 3 (-8, 3) - diem 6 (-5.5, 0.5)
+  doan: diem 3 (-8, 3) - diem 7 (-0.5, 5.5)
+=> So doan thang: 8
+Tam giac deu dien tich lon nhat: diem 11 (-4, -3), diem 12 (-1, -3), diem 13 (-2.5, -0.401924); S = 3.8971

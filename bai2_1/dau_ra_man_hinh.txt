@@ -1,0 +1,17 @@
+Danh sach 6 thi sinh:
+  1. Nguyen Van An | 85 diem | Don vi A
+  2. Tran Thi Binh | 92.5 diem | Don vi B
+  3. Le Van Cuong | 78 diem | Don vi C
+  4. Pham Thi Dung | 88 diem | Don vi A
+  5. Hoang Van Em | 95 diem | Don vi C
+  6. Vu Thi Phuong | 70 diem | Don vi B
+Tong diem cac don vi:
+  Don vi A: 173
+  Don vi B: 162.5
+  Don vi C: 173
+Don vi co tong diem lon nhat: A (173)
+3 thi sinh co diem cao nhat:
+  1. Hoang Van Em | 95 diem | Don vi C
+  2. Tran Thi Binh | 92.5 diem | Don vi B
+  3. Pham Thi Dung | 88 diem | Don vi A
+Da luu ket qua vao ketqua.txt

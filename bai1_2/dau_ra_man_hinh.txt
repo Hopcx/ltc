@@ -1,0 +1,6 @@
+Nhap ten tep: Ma tran 3 x 4:
+    1.50   -2.00    3.00   -4.50
+   -0.50    6.00   -7.00    8.00
+    9.00   -1.00    0.00    2.00
+Trung binh cong cac phan tu am: -3.0000
+Phan tu am lon nhat: -0.5 tai hang 2, cot 1 (chi so tu 0: [1][0])

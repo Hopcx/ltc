@@ -1,0 +1,25 @@
+6
+Nguyen Van An
+11A2
+8.5
+Tot
+Tran Thi Binh
+10A1
+7.25
+Kha
+Le Minh Cuong
+11A2
+6.5
+Kha
+Pham Thu Dung
+12A1
+5
+Dat
+Hoang Van Em
+10A1
+9
+Tot
+Do Minh Giang
+11A2
+6.5
+Tot

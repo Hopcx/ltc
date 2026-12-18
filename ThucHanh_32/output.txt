@@ -1,0 +1,12 @@
+Luong trung binh theo phong:
+Phong A: 7500000.00 (2 nhan vien)
+Phong B: 11000000.00 (2 nhan vien)
+Phong C: 9000000.00 (1 nhan vien)
+Phong co luong trung binh cao nhat: B (11000000.00)
+
+Danh sach 5 nhan vien theo luong tang dan:
+1. NV04 | Pham Thu Dung | Luong: 7000000.00 | Phong: A
+2. NV01 | Nguyen Van An | Luong: 8000000.00 | Phong: A
+3. NV03 | Le Minh Cuong | Luong: 9000000.00 | Phong: C
+4. NV05 | Hoang Van Em | Luong: 10000000.00 | Phong: B
+5. NV02 | Tran Thi Binh | Luong: 12000000.00 | Phong: B

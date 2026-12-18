@@ -1,0 +1,9 @@
+DANH SACH 6 DAU SACH
+1. Ten sach: Lap trinh C | Nam XB: 2010 | Gia: 70000
+2. Ten sach: Ky thuat lap trinh | Nam XB: 2011 | Gia: 90000
+3. Ten sach: Cau truc du lieu | Nam XB: 2012 | Gia: 110000
+4. Ten sach: Co so du lieu | Nam XB: 2013 | Gia: 100000
+5. Ten sach: Mang may tinh | Nam XB: 2015 | Gia: 130000
+6. Ten sach: Giai tich 1 | Nam XB: 2013 | Gia: 60000
+
+Gia trung binh sach xuat ban 2011-2013: 90000.00

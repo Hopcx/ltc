@@ -1,0 +1,8 @@
+Nhap nha xuat ban: So cuon sach cua NXB "NXB Giao duc": 3
+Sach theo thu tu gia giam dan:
+Cau truc du lieu va giai thuat | NXB Khoa hoc ky thuat | 120000
+Ky thuat lap trinh | NXB Giao duc | 99000
+Lap trinh C co ban | NXB Giao duc | 85000
+Toan roi rac | NXB Dai hoc Quoc gia | 76000
+Giai tich 1 | NXB Giao duc | 64000
+Da luu ket qua vao output.txt

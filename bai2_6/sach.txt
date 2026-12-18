@@ -1,0 +1,26 @@
+5
+S001
+Lap trinh C
+Nguyen Van A
+2018
+85000
+S002
+Cau truc du lieu
+Tran Van B
+2020
+120000
+S003
+Toan roi rac
+Le Thi C
+2017
+76000
+S004
+Ky thuat lap trinh
+Pham Van D
+2021
+99000
+S005
+Giai tich 1
+Hoang Thi E
+2019
+64000

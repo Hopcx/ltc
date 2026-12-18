@@ -1,0 +1,16 @@
+5
+NV01
+Nguyen Van An
+8000000 A
+NV02
+Tran Thi Binh
+12000000 B
+NV03
+Le Minh Cuong
+9000000 C
+NV04
+Pham Thu Dung
+7000000 A
+NV05
+Hoang Van Em
+10000000 B

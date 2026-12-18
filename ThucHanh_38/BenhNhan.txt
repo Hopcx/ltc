@@ -1,0 +1,15 @@
+Nguyen Van An
+A
+20
+Tran Thi Binh
+C
+45
+Le Minh Cuong
+B
+30
+Pham Thu Dung
+A
+40
+Hoang Van Em
+B
+60

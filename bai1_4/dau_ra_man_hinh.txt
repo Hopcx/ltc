@@ -1,0 +1,8 @@
+Co 5 hinh chu nhat:
+  Hinh 1: dai = 4, rong = 3, dien tich = 12
+  Hinh 2: dai = 10, rong = 2.5, dien tich = 25
+  Hinh 3: dai = 6, rong = 6, dien tich = 36
+  Hinh 4: dai = 1.5, rong = 8, dien tich = 12
+  Hinh 5: dai = 7, rong = 3, dien tich = 21
+Dien tich trung binh: 21.2000
+Hinh co dien tich lon nhat: hinh 3 (dai = 6, rong = 6, S = 36)

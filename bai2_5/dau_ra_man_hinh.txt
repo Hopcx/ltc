@@ -1,0 +1,13 @@
+Danh sach 6 o to:
+  1. BKS: 1234 | Trong tai: 5.5 | Cong ty: B
+  2. BKS: 3021 | Trong tai: 2.5 | Cong ty: B
+  3. BKS: 4567 | Trong tai: 8 | Cong ty: A
+  4. BKS: 9001 | Trong tai: 1.5 | Cong ty: C
+  5. BKS: 7788 | Trong tai: 3.2 | Cong ty: B
+  6. BKS: 2100 | Trong tai: 10 | Cong ty: A
+So o to cong ty B co BKS chia het cho 3: 2
+3 o to co trong tai nho nhat:
+  1. BKS: 9001 | Trong tai: 1.5 | Cong ty: C
+  2. BKS: 3021 | Trong tai: 2.5 | Cong ty: B
+  3. BKS: 7788 | Trong tai: 3.2 | Cong ty: B
+Da luu ket qua vao Output.txt

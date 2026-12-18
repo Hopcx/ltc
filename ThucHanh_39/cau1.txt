@@ -1,0 +1,21 @@
+Cau Dong
+12.5
+2001
+Cau Tay
+6
+1998
+Cau Nam
+18
+2010
+Cau Bac
+4.5
+1995
+Cau Song Xanh
+9
+2007
+Cau Song Do
+7.5
+2000
+Cau Hoa Binh
+11
+2015

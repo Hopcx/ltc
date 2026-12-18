@@ -1,0 +1,19 @@
+DANH SACH 7 THI SINH
+1. Ho ten: Nguyen Van An | Diem: 80 | Lop: A1
+2. Ho ten: Tran Thi Binh | Diem: 95 | Lop: A2
+3. Ho ten: Le Van Cuong | Diem: 70 | Lop: A3
+4. Ho ten: Pham Thi Dung | Diem: 88 | Lop: A1
+5. Ho ten: Hoang Van Em | Diem: 92 | Lop: A3
+6. Ho ten: Vu Thi Phuong | Diem: 65 | Lop: A2
+7. Ho ten: Do Van Giang | Diem: 90 | Lop: A1
+
+THONG KE THEO LOP
+Lop A1: 3 thi sinh, tong = 258, trung binh = 86.00
+Lop A2: 2 thi sinh, tong = 160, trung binh = 80.00
+Lop A3: 2 thi sinh, tong = 162, trung binh = 81.00
+Lop co tong diem lon nhat: A1 (258)
+
+3 THI SINH CO DIEM CAO NHAT
+1. Tran Thi Binh | 95 diem | Lop A2
+2. Hoang Van Em | 92 diem | Lop A3
+3. Do Van Giang | 90 diem | Lop A1

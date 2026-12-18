@@ -1,0 +1,22 @@
+Danh sach 8 o to:
+1. BKS: 29A-12345 | Trong tai: 5.5 | Cong ty: 1
+2. BKS: 30B-67890 | Trong tai: 8 | Cong ty: 2
+3. BKS: 51C-11111 | Trong tai: 8 | Cong ty: 2
+4. BKS: 43D-22222 | Trong tai: 3.5 | Cong ty: 3
+5. BKS: 15A-33333 | Trong tai: 9.2 | Cong ty: 1
+6. BKS: 29H-44444 | Trong tai: 4 | Cong ty: 4
+7. BKS: 30E-55555 | Trong tai: 9.2 | Cong ty: 1
+8. BKS: 92B-66666 | Trong tai: 6.7 | Cong ty: 3
+
+Nhap cong ty (1-4): Cac xe co trong tai lon nhat (9.2) cua cong ty 1:
+5. BKS: 15A-33333 | Trong tai: 9.2 | Cong ty: 1
+7. BKS: 30E-55555 | Trong tai: 9.2 | Cong ty: 1
+
+Trong tai trung binh cac cong ty:
+  Cong ty 1: 3 xe, trong tai trung binh = 7.967
+  Cong ty 2: 2 xe, trong tai trung binh = 8.000
+  Cong ty 3: 2 xe, trong tai trung binh = 5.100
+  Cong ty 4: 1 xe, trong tai trung binh = 4.000
+Cong ty co trong tai trung binh nho nhat: 4 (4.000)
+
+Nhap k (1 <= k <= 8): Da luu 3 o to co trong tai lon nhat vao out.txt

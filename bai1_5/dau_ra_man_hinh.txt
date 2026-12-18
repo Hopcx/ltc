@@ -1,0 +1,11 @@
+Nhap ten tep: Ma tran 3 x 4:
+    1.00    2.00    3.00    4.00
+   -5.00    1.00    0.50    2.00
+    2.00   -3.00   -1.00    1.00
+Tich va tong tung hang:
+  Hang 1: tich = 24, tong = 10
+  Hang 2: tich = -5, tong = -1.5
+  Hang 3: tich = 6, tong = -1
+Hang co tong nho nhat: hang 2 (tong = -1.5)
+(Hang co tich nho nhat: hang 2, tich = -5)
+So phan tu duong: 9

@@ -1,0 +1,19 @@
+6
+Nguyen Van An
+85
+A
+Tran Thi Binh
+92.5
+B
+Le Van Cuong
+78
+C
+Pham Thi Dung
+88
+A
+Hoang Van Em
+95
+C
+Vu Thi Phuong
+70
+B

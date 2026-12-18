@@ -1,0 +1,18 @@
+Danh sach 6 thi sinh:
+1. Nguyen Van An | Diem: 90 | Truong: A
+2. Tran Thi Binh | Diem: 95.5 | Truong: B
+3. Le Minh Cuong | Diem: 88 | Truong: C
+4. Pham Thu Dung | Diem: 70 | Truong: A
+5. Hoang Van Em | Diem: 64.5 | Truong: B
+6. Do Minh Giang | Diem: 85 | Truong: C
+
+Tong diem cac truong:
+Truong A: 160
+Truong B: 160
+Truong C: 173
+Truong co tong diem lon nhat: C (173 diem)
+
+3 thi sinh co diem cao nhat:
+1. Tran Thi Binh | Diem: 95.5 | Truong: B
+2. Nguyen Van An | Diem: 90 | Truong: A
+3. Le Minh Cuong | Diem: 88 | Truong: C

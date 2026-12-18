@@ -1,0 +1,3 @@
+Nhap ten sach can tim: Tim thay: Cau truc du lieu | Nam XB: 2012 | Gia: 110000
+Gia trung binh sach xuat ban 2011-2013 (4 cuon): 90000.00
+Da luu ket qua vao output.txt

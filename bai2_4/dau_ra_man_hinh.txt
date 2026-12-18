@@ -1,0 +1,18 @@
+Danh sach 7 thi sinh:
+  1. Nguyen Van An | 80 diem | Lop A1
+  2. Tran Thi Binh | 95 diem | Lop A2
+  3. Le Van Cuong | 70 diem | Lop A3
+  4. Pham Thi Dung | 88 diem | Lop A1
+  5. Hoang Van Em | 92 diem | Lop A3
+  6. Vu Thi Phuong | 65 diem | Lop A2
+  7. Do Van Giang | 90 diem | Lop A1
+Thong ke theo lop:
+  Lop A1: 3 thi sinh, tong = 258, trung binh = 86.00
+  Lop A2: 2 thi sinh, tong = 160, trung binh = 80.00
+  Lop A3: 2 thi sinh, tong = 162, trung binh = 81.00
+Lop co tong diem lon nhat: A1 (258)
+3 thi sinh co diem cao nhat:
+  1. Tran Thi Binh | 95 diem | Lop A2
+  2. Hoang Van Em | 92 diem | Lop A3
+  3. Do Van Giang | 90 diem | Lop A1
+Da luu ket qua vao output.txt

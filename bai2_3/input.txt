@@ -1,0 +1,19 @@
+6
+Lap trinh C
+2010
+70000
+Ky thuat lap trinh
+2011
+90000
+Cau truc du lieu
+2012
+110000
+Co so du lieu
+2013
+100000
+Mang may tinh
+2015
+130000
+Giai tich 1
+2013
+60000

@@ -1,0 +1,21 @@
+5
+Tran Thi Binh
+A
+91.5
+CLB Song Hong
+Pham Thu Dung
+A
+78
+CLB Hoa Binh
+Nguyen Van An
+B
+84
+CLB Thu Do
+Hoang Van Em
+B
+62
+CLB Song Hong
+Le Minh Cuong
+C
+62
+CLB Thu Do

@@ -1,0 +1,13 @@
+Ma tran vuong cap 5:
+    3    8   -7   12    5
+   10   15    4    9   20
+   -5    2   35    7   11
+    6   25   14   40    1
+    9   30  -15   22   50
+Trung binh cong cac phan tu duoi duong cheo phu va chia het cho 5: 25.000
+Max cac phan tu le cua tung cot:
+  Cot 1: max le = 9
+  Cot 2: max le = 25
+  Cot 3: max le = 35
+  Cot 4: max le = 9
+  Cot 5: max le = 11

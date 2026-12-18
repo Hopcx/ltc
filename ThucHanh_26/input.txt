@@ -1,0 +1,19 @@
+6
+Nguyen Van An
+90
+A
+Tran Thi Binh
+95.5
+B
+Le Minh Cuong
+88
+C
+Pham Thu Dung
+70
+A
+Hoang Van Em
+64.5
+B
+Do Minh Giang
+85
+C

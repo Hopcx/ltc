@@ -1,0 +1,18 @@
+DANH SACH 6 THI SINH
+1. Ho ten: Nguyen Van An | So diem: 85 | Don vi: A
+2. Ho ten: Tran Thi Binh | So diem: 92.5 | Don vi: B
+3. Ho ten: Le Van Cuong | So diem: 78 | Don vi: C
+4. Ho ten: Pham Thi Dung | So diem: 88 | Don vi: A
+5. Ho ten: Hoang Van Em | So diem: 95 | Don vi: C
+6. Ho ten: Vu Thi Phuong | So diem: 70 | Don vi: B
+
+TONG DIEM CAC DON VI
+Don vi A: 173
+Don vi B: 162.5
+Don vi C: 173
+Don vi co tong diem lon nhat: A (173)
+
+3 THI SINH CO DIEM CAO NHAT
+1. Hoang Van Em | 95 diem | Don vi C
+2. Tran Thi Binh | 92.5 diem | Don vi B
+3. Pham Thi Dung | 88 diem | Don vi A

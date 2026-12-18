@@ -1,0 +1,6 @@
+Nhap ten tep: P(x) = 1 + 2x + 3x^3
+Q(x) = -1 + 4x + 2x^2
+Nhap d1, d2: P(2) = 29, Q(1) = 5
+S = P(d1)/Q(d2) = 5.8
+He so cua P(x) - Q(x): 2 -2 -2 3
+P-Q(x) = 2 - 2x - 2x^2 + 3x^3
