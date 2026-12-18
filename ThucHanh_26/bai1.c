@@ -1,107 +1,78 @@
-#include <limits.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
 
-/* Luu ma tran theo hang: a[i*n + j] la phan tu o hang i, cot j. */
-int *docMaTran(const char *tenTep, int *m, int *n) {
-    FILE *f = fopen(tenTep, "r");
-    if (f == NULL) {
-        perror(tenTep);
-        return NULL;
-    }
-    if (fscanf(f, "%d %d", m, n) != 2 || *m <= 0 || *n <= 0 ||
-        (size_t)*m > SIZE_MAX / sizeof(int) / (size_t)*n) {
-        fprintf(stderr, "Kich thuoc ma tran khong hop le.\n");
-        fclose(f);
-        return NULL;
-    }
-
-    size_t soPhanTu = (size_t)*m * (size_t)*n;
-    int *a = malloc(soPhanTu * sizeof *a);
-    if (a == NULL) {
-        fprintf(stderr, "Khong du bo nho de doc ma tran.\n");
-        fclose(f);
-        return NULL;
-    }
-    for (size_t k = 0; k < soPhanTu; ++k) {
-        if (fscanf(f, "%d", &a[k]) != 1) {
-            fprintf(stderr, "Thieu hoac sai phan tu o hang %zu, cot %zu.\n",
-                    k / (size_t)*n + 1, k % (size_t)*n + 1);
+int **docMaTran(FILE *f, int m, int n) {
+    int **a = malloc(m * sizeof(int *));
+    if (!a) return NULL;
+    for (int i = 0; i < m; i++) {
+        a[i] = malloc(n * sizeof(int));
+        if (!a[i]) {
+            for (int k = 0; k < i; k++) free(a[k]);
             free(a);
-            fclose(f);
             return NULL;
         }
+        for (int j = 0; j < n; j++)
+            if (fscanf(f, "%d", &a[i][j]) != 1) {
+                for (int k = 0; k <= i; k++) free(a[k]);
+                free(a);
+                return NULL;
+            }
     }
-    fclose(f);
     return a;
 }
 
-int tichPhanTuLe(const int *a, size_t soPhanTu, long long *tich) {
-    *tich = 1;
-    for (size_t k = 0; k < soPhanTu; ++k) {
-        long long x = a[k];
-        if (x % 2 == 0) {
-            continue;
-        }
-
-        /* Kiem tra gioi han truoc khi nhan hai so khac 0. */
-        if (x > 0) {
-            if (*tich > LLONG_MAX / x || *tich < LLONG_MIN / x) {
-                return 0;
-            }
-        } else if ((*tich > 0 && x < LLONG_MIN / *tich) ||
-                   (*tich < 0 && *tich < LLONG_MAX / x)) {
-            return 0;
-        }
-        *tich *= x;
-    }
+/* Kiem tra tran truoc khi nhan. */
+int nhan(long long *t, int x) {
+    if (x > 0 && (*t > LLONG_MAX / x || *t < LLONG_MIN / x)) return 0;
+    if (x < 0 && ((*t > 0 && x < LLONG_MIN / *t) ||
+                  (*t < 0 && *t < LLONG_MAX / x))) return 0;
+    *t *= x;
     return 1;
 }
 
-/* Tra ve soPhanTu neu ma tran khong co phan tu le. */
-size_t timLeNhoNhat(const int *a, size_t soPhanTu) {
-    size_t viTri = soPhanTu;
-    for (size_t k = 0; k < soPhanTu; ++k) {
-        if (a[k] % 2 != 0 && (viTri == soPhanTu || a[k] < a[viTri])) {
-            viTri = k;
-        }
-    }
-    return viTri;
+int tichLe(int **a, int m, int n, long long *t) {
+    *t = 1;
+    for (int i = 0; i < m; i++)
+        for (int j = 0; j < n; j++)
+            if (a[i][j] % 2 != 0 && !nhan(t, a[i][j])) return 0;
+    return 1;
+}
+
+int minLe(int **a, int m, int n, int *hi, int *hj) {
+    int co = 0;
+    for (int i = 0; i < m; i++)
+        for (int j = 0; j < n; j++)
+            if (a[i][j] % 2 != 0 && (!co || a[i][j] < a[*hi][*hj])) {
+                *hi = i; *hj = j; co = 1;
+            }
+    return co;
 }
 
 int main(void) {
-    char tenTep[512];
+    char ten[256]; int m, n;
     printf("Nhap ten tep ma tran: ");
-    if (fgets(tenTep, sizeof tenTep, stdin) == NULL ||
-        (strchr(tenTep, '\n') == NULL && !feof(stdin))) {
-        fprintf(stderr, "Ten tep khong hop le.\n");
-        return EXIT_FAILURE;
+    if (!fgets(ten, sizeof ten, stdin)) return 1;
+    ten[strcspn(ten, "\r\n")] = 0;
+    FILE *f = fopen(ten, "r");
+    if (!f) return 1;
+    if (fscanf(f, "%d%d", &m, &n) != 2 || m <= 0 || n <= 0) {
+        fclose(f); return 1;
     }
-    tenTep[strcspn(tenTep, "\r\n")] = '\0';
+    int **a = docMaTran(f, m, n);
+    fclose(f);
+    if (!a) return 1;
 
-    int m, n;
-    int *a = docMaTran(tenTep, &m, &n);
-    if (a == NULL) {
-        return EXIT_FAILURE;
-    }
+    int i, j; long long t;
+    if (minLe(a, m, n, &i, &j)) {
+        if (tichLe(a, m, n, &t)) printf("Tich cac phan tu le: %lld\n", t);
+        else puts("Tich cac phan tu le vuot gioi han long long.");
+        printf("Phan tu le nho nhat: %d, hang %d, cot %d (dem tu 1).\n", a[i][j], i+1, j+1);
+    } else puts("Ma tran khong co phan tu le.");
 
-    size_t soPhanTu = (size_t)m * (size_t)n;
-    size_t viTri = timLeNhoNhat(a, soPhanTu);
-    if (viTri == soPhanTu) {
-        puts("Ma tran khong co phan tu le.");
-    } else {
-        long long tich;
-        if (tichPhanTuLe(a, soPhanTu, &tich)) {
-            printf("Tich cac phan tu le: %lld\n", tich);
-        } else {
-            puts("Tich cac phan tu le vuot gioi han cua long long.");
-        }
-        printf("Phan tu le nho nhat: %d, hang %zu, cot %zu (dem tu 1).\n",
-               a[viTri], viTri / (size_t)n + 1, viTri % (size_t)n + 1);
-    }
-
+    for (int i = 0; i < m; i++) free(a[i]);
     free(a);
-    return EXIT_SUCCESS;
+    return 0;
 }
+

@@ -1,134 +1,70 @@
-#include <math.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 
-typedef struct {
-    char HoTen[50];
-    float ChieuCao;
-    float CanNang;
-} VanDongVien;
-
-int docSoThuc(FILE *f, float *x) {
-    char dong[128], du;
-    return fgets(dong, sizeof dong, f) != NULL &&
-           (strchr(dong, '\n') != NULL || feof(f)) &&
-           sscanf(dong, "%f %c", x, &du) == 1 && isfinite(*x);
+int docDong(FILE *f, char *s, int sz) {
+    if (!fgets(s, sz, f)) return 0;
+    if (!strchr(s, '\n') && !feof(f)) return 0;
+    s[strcspn(s, "\r\n")] = 0;
+    return s[0] != 0;
 }
 
-/* Moi van dong vien gom ba dong: ho ten, chieu cao va can nang. */
-int docDanhSach(const char *tenTep, VanDongVien **danhSach, size_t *soLuong) {
-    FILE *f = fopen(tenTep, "r");
-    if (f == NULL) {
-        perror(tenTep);
-        return 0;
-    }
+typedef struct { char HoTen[50]; float ChieuCao, CanNang; } VDV;
 
-    VanDongVien *a = NULL;
-    size_t n = 0, sucChua = 0;
-    char ten[128];
-    while (fgets(ten, sizeof ten, f) != NULL) {
-        ten[strcspn(ten, "\r\n")] = '\0';
-        VanDongVien vdv = {{0}, 0, 0};
-        if (ten[0] == '\0' || strlen(ten) >= sizeof vdv.HoTen ||
-            !docSoThuc(f, &vdv.ChieuCao) || !docSoThuc(f, &vdv.CanNang)) {
-            fprintf(stderr, "Ban ghi van dong vien thu %zu khong hop le.\n", n + 1);
-            fclose(f);
-            free(a);
-            return 0;
-        }
-        strcpy(vdv.HoTen, ten);
-
-        if (n == sucChua) {
-            size_t moi = sucChua == 0 ? 8 : sucChua * 2;
-            VanDongVien *p = NULL;
-            if (moi > sucChua && moi <= SIZE_MAX / sizeof *a) {
-                p = realloc(a, moi * sizeof *a);
-            }
-            if (p == NULL) {
-                fprintf(stderr, "Khong du bo nho de doc danh sach.\n");
-                fclose(f);
-                free(a);
-                return 0;
-            }
-            a = p;
-            sucChua = moi;
-        }
-        a[n++] = vdv;
-    }
-
-    int loiDoc = ferror(f);
-    fclose(f);
-    if (loiDoc) {
-        fprintf(stderr, "Loi khi doc %s.\n", tenTep);
-        free(a);
-        return 0;
-    }
-    *danhSach = a;
-    *soLuong = n;
+/* Tra 1: doc du ban ghi, 0: het tep, -1: ban ghi loi. */
+int docMot(FILE *f, VDV *t) {
+    char b[256], ten[256], du;
+    if (!fgets(ten, sizeof ten, f)) return feof(f) ? 0 : -1;
+    ten[strcspn(ten, "\r\n")] = 0;
+    if (!ten[0] || strlen(ten) >= sizeof t->HoTen || !docDong(f, b, sizeof b) ||
+        sscanf(b, "%f %c", &t->ChieuCao, &du) != 1 || !isfinite(t->ChieuCao) ||
+        !docDong(f, b, sizeof b) ||
+        sscanf(b, "%f %c", &t->CanNang, &du) != 1 || !isfinite(t->CanNang)) return -1;
+    strcpy(t->HoTen, ten);
     return 1;
 }
 
-int inVanDongVien(FILE *f, const VanDongVien *vdv) {
-    return fprintf(f, "%s | Chieu cao: %g | Can nang: %g kg\n",
-                   vdv->HoTen, vdv->ChieuCao, vdv->CanNang) >= 0;
+/* Khong co n o dau tep: dem ban ghi, rewind, doc lai. */
+VDV *docDS(const char *ten, int *n) {
+    FILE *f = fopen(ten, "r");
+    if (!f) return NULL;
+    VDV t; int r;
+    *n = 0;
+    while ((r = docMot(f, &t)) == 1) (*n)++;
+    if (r < 0 || ferror(f)) { fclose(f); return NULL; }
+    rewind(f);
+    VDV *a = malloc((*n ? *n : 1) * sizeof(VDV));
+    if (!a) { fclose(f); return NULL; }
+    for (int i = 0; i < *n; i++)
+        if (docMot(f, &a[i]) != 1) { fclose(f); free(a); return NULL; }
+    fclose(f);
+    return a;
 }
 
-int ghiCauThuTren60Kg(const char *tenTep, const VanDongVien *a, size_t n) {
-    FILE *f = fopen(tenTep, "w");
-    if (f == NULL) {
-        perror(tenTep);
-        return 0;
-    }
-
-    int ok = 1;
-    for (size_t i = 0; i < n; ++i) {
-        if (a[i].CanNang > 60.0f && !inVanDongVien(f, &a[i])) {
-            ok = 0;
-            break;
-        }
-    }
-    if (fclose(f) != 0) {
-        ok = 0;
-    }
-    if (!ok) {
-        fprintf(stderr, "Loi khi ghi %s.\n", tenTep);
-    }
-    return ok;
-}
-
-double chieuCaoTrungBinh(const VanDongVien *a, size_t n) {
-    double tong = 0;
-    for (size_t i = 0; i < n; ++i) {
-        tong += a[i].ChieuCao;
-    }
-    return tong / n;
+void inVDV(FILE *f, VDV v) {
+    fprintf(f, "%s | Chieu cao: %g | Can nang: %g kg\n", v.HoTen,v.ChieuCao,v.CanNang);
 }
 
 int main(void) {
-    VanDongVien *a;
-    size_t n;
-    if (!docDanhSach("Bongchuyen.txt", &a, &n)) {
-        return EXIT_FAILURE;
+    int n;
+    VDV *a = docDS("Bongchuyen.txt", &n);
+    if (!a) return 1;
+    FILE *out = fopen("Bongchuyen.out", "w");
+    if (!out) { free(a); return 1; }
+    double s = 0;
+    printf("Danh sach %d cau thu:\n", n);
+    for (int i = 0; i < n; i++) {
+        inVDV(stdout, a[i]);
+        if (a[i].CanNang > 60) inVDV(out, a[i]);
+        s += a[i].ChieuCao;
     }
-
-    printf("Danh sach %zu cau thu:\n", n);
-    for (size_t i = 0; i < n; ++i) {
-        inVanDongVien(stdout, &a[i]);
-    }
-
-    if (!ghiCauThuTren60Kg("Bongchuyen.out", a, n)) {
-        free(a);
-        return EXIT_FAILURE;
-    }
-    puts("Da ghi cac cau thu tren 60 kg vao Bongchuyen.out.");
-
-    if (n > 0) {
-        printf("Chieu cao trung binh: %.4f\n", chieuCaoTrungBinh(a, n));
-    } else {
-        puts("Danh sach rong, khong tinh duoc chieu cao trung binh.");
-    }
+    int ok = !ferror(out);
+    if (fclose(out) != 0) ok = 0;
+    if (ok) puts("Da ghi cac cau thu tren 60 kg vao Bongchuyen.out.");
+    if (n) printf("Chieu cao trung binh: %.4f\n", s/n);
+    else puts("Danh sach rong, khong tinh duoc chieu cao trung binh.");
     free(a);
-    return EXIT_SUCCESS;
+    return ok ? 0 : 1;
 }
+

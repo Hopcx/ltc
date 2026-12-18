@@ -1,114 +1,59 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <math.h>
 
-typedef struct {
-    int bac;
-    double *heSo;
-} DaThuc;
-
-/* heSo[i] la he so cua x^i. */
-int docDaThuc(const char *tenTep, DaThuc *p) {
-    FILE *f = fopen(tenTep, "r");
-    if (f == NULL) {
-        perror(tenTep);
-        return 0;
-    }
-
-    int bac;
-    if (fscanf(f, "%d", &bac) != 1 || bac < 0) {
-        fprintf(stderr, "Bac da thuc khong hop le trong %s.\n", tenTep);
-        fclose(f);
-        return 0;
-    }
-
-    size_t soHeSo = (size_t)bac + 1;
-    double *heSo = calloc(soHeSo, sizeof *heSo);
-    if (heSo == NULL) {
-        fprintf(stderr, "Khong du bo nho de doc %s.\n", tenTep);
-        fclose(f);
-        return 0;
-    }
-
-    for (size_t i = 0; i < soHeSo; ++i) {
-        if (fscanf(f, "%lf", &heSo[i]) != 1) {
-            fprintf(stderr, "Thieu hoac sai he so cua x^%zu trong %s.\n", i, tenTep);
-            free(heSo);
-            fclose(f);
-            return 0;
-        }
-    }
-
-    fclose(f);
-    p->bac = bac;
-    p->heSo = heSo;
-    return 1;
+double giaTri(double *a, int n, double x) {
+    double s = 0;
+    for (int i = n; i >= 0; i--) s = s*x + a[i];
+    return s;
 }
 
-void inHeSo(const char *nhan, DaThuc p) {
-    printf("%s:", nhan);
-    for (size_t i = 0; i <= (size_t)p.bac; ++i) {
-        printf(" %g", p.heSo[i]);
-    }
+double *docDaThuc(const char *ten, int *n) {
+    FILE *f = fopen(ten, "r");
+    if (!f) return NULL;
+    if (fscanf(f, "%d", n) != 1 || *n < 0) { fclose(f); return NULL; }
+    double *a = malloc(((size_t)*n+1) * sizeof(double));
+    if (!a) { fclose(f); return NULL; }
+    for (int i = 0; i <= *n; i++)
+        if (fscanf(f, "%lf", &a[i]) != 1) {
+            fclose(f); free(a); return NULL;
+        }
+    fclose(f);
+    return a;
+}
+
+double *tongDaThuc(double *a, int n, double *b, int m, int *k) {
+    *k = n > m ? n : m;
+    double *c = calloc((size_t)*k+1, sizeof(double));
+    if (!c) return NULL;
+    for (int i = 0; i <= n; i++) c[i] += a[i];
+    for (int i = 0; i <= m; i++) c[i] += b[i];
+    while (*k > 0 && c[*k] == 0) --*k;
+    return c;
+}
+
+void inHeSo(const char *ten, double *a, int n) {
+    printf("%s:", ten);
+    for (int i = 0; i <= n; i++) printf(" %g", a[i]);
     putchar('\n');
 }
 
-double tinhGiaTri(DaThuc p, double x) {
-    double giaTri = 0;
-    for (int i = p.bac; i >= 0; --i) {
-        giaTri = giaTri * x + p.heSo[i];
-    }
-    return giaTri;
-}
-
-DaThuc congDaThuc(DaThuc p, DaThuc q) {
-    DaThuc tong;
-    tong.bac = p.bac > q.bac ? p.bac : q.bac;
-    tong.heSo = calloc((size_t)tong.bac + 1, sizeof *tong.heSo);
-    if (tong.heSo == NULL) {
-        return tong;
-    }
-
-    for (size_t i = 0; i <= (size_t)p.bac; ++i) {
-        tong.heSo[i] += p.heSo[i];
-    }
-    for (size_t i = 0; i <= (size_t)q.bac; ++i) {
-        tong.heSo[i] += q.heSo[i];
-    }
-    while (tong.bac > 0 && tong.heSo[tong.bac] == 0) {
-        --tong.bac;
-    }
-    return tong;
-}
-
 int main(void) {
-    DaThuc p = {0}, q = {0};
-    if (!docDaThuc("dathuc_P.txt", &p) || !docDaThuc("dathuc_Q.txt", &q)) {
-        free(p.heSo);
-        return EXIT_FAILURE;
-    }
-
-    inHeSo("He so P(x)", p);
-    inHeSo("He so Q(x)", q);
-
-    double d1, d2;
+    int n, m, k; double d1, d2;
+    double *a = docDaThuc("dathuc_P.txt", &n);
+    double *b = docDaThuc("dathuc_Q.txt", &m);
+    if (!a || !b) { free(a); free(b); return 1; }
+    inHeSo("He so P(x)", a, n);
+    inHeSo("He so Q(x)", b, m);
     printf("Nhap d1 va d2: ");
-    if (scanf("%lf %lf", &d1, &d2) != 2) {
-        fprintf(stderr, "Can nhap hai so thuc.\n");
-        free(p.heSo);
-        free(q.heSo);
-        return EXIT_FAILURE;
-    }
-
-    printf("P(%g) + Q(%g) = %g\n", d1, d2, tinhGiaTri(p, d1) + tinhGiaTri(q, d2));
-    DaThuc tong = congDaThuc(p, q);
-    free(p.heSo);
-    free(q.heSo);
-    if (tong.heSo == NULL) {
-        fprintf(stderr, "Khong du bo nho de tinh tong hai da thuc.\n");
-        return EXIT_FAILURE;
-    }
-
-    inHeSo("He so P(x) + Q(x)", tong);
-    free(tong.heSo);
-    return EXIT_SUCCESS;
+    if (scanf("%lf%lf", &d1, &d2) != 2) { free(a); free(b); return 1; }
+    printf("P(%g) + Q(%g) = %g\n", d1, d2, giaTri(a,n,d1)+giaTri(b,m,d2));
+    double *c = tongDaThuc(a,n,b,m,&k);
+    if (c) inHeSo("He so P(x) + Q(x)", c, k);
+    free(a); free(b);
+    if (!c) return 1;
+    free(c);
+    return 0;
 }
+

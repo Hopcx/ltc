@@ -1,126 +1,65 @@
-#include <float.h>
-#include <math.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <float.h>
 
-typedef struct {
-    double x;
-    double y;
-} Diem;
+typedef struct { double x, y; } Diem;
 
-Diem *docDiem(const char *tenTep, int *n) {
-    FILE *f = fopen(tenTep, "r");
-    if (f == NULL) {
-        perror(tenTep);
-        return NULL;
-    }
-
-    if (fscanf(f, "%d", n) != 1 || *n <= 0 ||
-        (size_t)*n > SIZE_MAX / sizeof(Diem)) {
-        fprintf(stderr, "So diem khong hop le.\n");
-        fclose(f);
-        return NULL;
-    }
-
-    Diem *a = malloc((size_t)*n * sizeof *a);
-    if (a == NULL) {
-        fprintf(stderr, "Khong du bo nho de doc day diem.\n");
-        fclose(f);
-        return NULL;
-    }
-
-    for (int i = 0; i < *n; ++i) {
-        if (fscanf(f, "%lf %lf", &a[i].x, &a[i].y) != 2 ||
+Diem *docDiem(FILE *f, int *n) {
+    if (fscanf(f, "%d", n) != 1 || *n < 0) return NULL;
+    Diem *a = malloc((*n ? *n : 1) * sizeof(Diem));
+    if (!a) return NULL;
+    for (int i = 0; i < *n; i++)
+        if (fscanf(f, "%lf%lf", &a[i].x, &a[i].y) != 2 ||
             !isfinite(a[i].x) || !isfinite(a[i].y)) {
-            fprintf(stderr, "Toa do cua diem %d khong hop le.\n", i + 1);
-            free(a);
-            fclose(f);
-            return NULL;
+            free(a); return NULL;
         }
-    }
-    fclose(f);
     return a;
 }
 
-void inDiem(const Diem *a, int n) {
-    for (int i = 0; i < n; ++i) {
-        printf("A%d = (%g, %g)\n", i + 1, a[i].x, a[i].y);
-    }
+double doDai(Diem a, Diem b) {
+    return hypot(a.x-b.x, a.y-b.y);
 }
 
-double khoangCach(Diem a, Diem b) {
-    return hypot(a.x - b.x, a.y - b.y);
+double gapKhuc(Diem *a, int n) {
+    double s = 0;
+    for (int i = n-1; i > 0; i--) s += doDai(a[i], a[i-1]);
+    return s;
 }
 
-double doDaiGapKhuc(const Diem *a, int n) {
-    double tong = 0;
-    for (int i = n - 1; i > 0; --i) {
-        tong += khoangCach(a[i], a[i - 1]);
+int ghiGanNhat(Diem *a, int n, Diem p) {
+    double min = doDai(a[0], p);
+    for (int i = 1; i < n; i++)
+        if (doDai(a[i], p) < min) min = doDai(a[i], p);
+    FILE *f = fopen("DiemGan.txt", "w");
+    if (!f) return 0;
+    for (int i = 0; i < n; i++) {
+        double d = doDai(a[i], p);
+        if (d == min || fabs(d-min) <= 8*DBL_EPSILON*min)
+            fprintf(f, "%.17g %.17g\n", a[i].x, a[i].y);
     }
-    return tong;
-}
-
-int ghiDiemGanNhat(const char *tenTep, const Diem *a, int n, Diem moc) {
-    double ganNhat = khoangCach(a[0], moc);
-    for (int i = 1; i < n; ++i) {
-        double d = khoangCach(a[i], moc);
-        if (d < ganNhat) {
-            ganNhat = d;
-        }
-    }
-
-    FILE *f = fopen(tenTep, "w");
-    if (f == NULL) {
-        perror(tenTep);
-        return 0;
-    }
-
-    int ok = 1;
-    for (int i = 0; i < n; ++i) {
-        double d = khoangCach(a[i], moc);
-        /* Chap nhan sai so tuong doi nho khi so sanh hai khoang cach. */
-        if (d == ganNhat || d - ganNhat <= 8 * DBL_EPSILON * ganNhat) {
-            if (fprintf(f, "%.*g %.*g\n", DBL_DECIMAL_DIG, a[i].x,
-                        DBL_DECIMAL_DIG, a[i].y) < 0) {
-                ok = 0;
-                break;
-            }
-        }
-    }
-    if (fclose(f) != 0) {
-        ok = 0;
-    }
-    if (!ok) {
-        fprintf(stderr, "Loi khi ghi %s.\n", tenTep);
-    }
+    int ok = !ferror(f);
+    if (fclose(f) != 0) ok = 0;
     return ok;
 }
 
 int main(void) {
-    int n;
-    Diem *a = docDiem("Diem.txt", &n);
-    if (a == NULL) {
-        return EXIT_FAILURE;
-    }
-
-    inDiem(a, n);
-    printf("Do dai duong gap khuc: %g\n", doDaiGapKhuc(a, n));
-
-    Diem moc;
+    int n; Diem p;
+    FILE *f = fopen("Diem.txt", "r");
+    if (!f) return 1;
+    Diem *a = docDiem(f, &n);
+    fclose(f);
+    if (!a || n == 0) { free(a); return 1; }
+    for (int i = 0; i < n; i++) printf("A%d = (%g, %g)\n", i+1, a[i].x, a[i].y);
+    printf("Do dai duong gap khuc: %g\n", gapKhuc(a, n));
     printf("Nhap xA va yA: ");
-    if (scanf("%lf %lf", &moc.x, &moc.y) != 2 ||
-        !isfinite(moc.x) || !isfinite(moc.y)) {
-        fprintf(stderr, "Can nhap hai toa do la so thuc.\n");
-        free(a);
-        return EXIT_FAILURE;
+    if (scanf("%lf%lf", &p.x, &p.y) != 2 || !isfinite(p.x) || !isfinite(p.y)) {
+        free(a); return 1;
     }
-
-    int ok = ghiDiemGanNhat("DiemGan.txt", a, n, moc);
+    int ok = ghiGanNhat(a, n, p);
+    if (ok) puts("Da ghi cac diem gan nhat vao DiemGan.txt.");
     free(a);
-    if (!ok) {
-        return EXIT_FAILURE;
-    }
-    puts("Da ghi cac diem gan nhat vao DiemGan.txt.");
-    return EXIT_SUCCESS;
+    return ok ? 0 : 1;
 }
+
